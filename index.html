@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rick & Morty Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-r">R&amp;M</span>
+        <span class="logo-sub">EXPLORER</span>
+      </div>
+      <p class="header-tagline">Explorá el multiverso — 826 personajes, infinitas dimensiones</p>
+    </div>
+    <!-- Decoración animada de fondo -->
+    <div class="header-portal"></div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="site-main">
+
+    <!-- FILTROS -->
+    <section class="filters-section" aria-label="Filtros de búsqueda">
+      <div class="filters-inner">
+
+        <!-- Búsqueda por nombre -->
+        <div class="filter-group">
+          <label for="input-name" class="filter-label">NOMBRE</label>
+          <input
+            type="text"
+            id="input-name"
+            class="filter-input"
+            placeholder="Ej: Rick, Morty, Beth..."
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Filtro estado -->
+        <div class="filter-group">
+          <label for="select-status" class="filter-label">ESTADO</label>
+          <select id="select-status" class="filter-select">
+            <option value="">Todos</option>
+            <option value="alive">Vivo</option>
+            <option value="dead">Muerto</option>
+            <option value="unknown">Desconocido</option>
+          </select>
+        </div>
+
+        <!-- Filtro género -->
+        <div class="filter-group">
+          <label for="select-gender" class="filter-label">GÉNERO</label>
+          <select id="select-gender" class="filter-select">
+            <option value="">Todos</option>
+            <option value="male">Masculino</option>
+            <option value="female">Femenino</option>
+            <option value="genderless">Sin género</option>
+            <option value="unknown">Desconocido</option>
+          </select>
+        </div>
+
+        <!-- Filtro especie -->
+        <div class="filter-group">
+          <label for="select-species" class="filter-label">ESPECIE</label>
+          <select id="select-species" class="filter-select">
+            <option value="">Todas</option>
+            <option value="Human">Humano</option>
+            <option value="Alien">Alien</option>
+            <option value="Humanoid">Humanoide</option>
+            <option value="Robot">Robot</option>
+            <option value="Animal">Animal</option>
+            <option value="Mythological Creature">Criatura Mitológica</option>
+          </select>
+        </div>
+
+        <!-- Botón buscar -->
+        <button id="btn-search" class="btn-search">BUSCAR</button>
+        <button id="btn-reset" class="btn-reset">RESET</button>
+
+      </div>
+    </section>
+
+    <!-- ESTADO / CONTADOR -->
+    <section class="results-info" aria-live="polite">
+      <span id="results-count" class="results-count"></span>
+    </section>
+
+    <!-- GRID DE PERSONAJES -->
+    <section class="characters-section" aria-label="Listado de personajes">
+      <!-- Loader -->
+      <div id="loader" class="loader" aria-label="Cargando personajes">
+        <div class="loader-ring"></div>
+        <p>Abriendo portal dimensional...</p>
+      </div>
+
+      <!-- Mensaje de error -->
+      <div id="error-msg" class="error-msg hidden" role="alert">
+        <span class="error-icon">⚠</span>
+        <p id="error-text">No se encontraron personajes con esos filtros.</p>
+      </div>
+
+      <!-- Grid -->
+      <div id="characters-grid" class="characters-grid" role="list"></div>
+    </section>
+
+    <!-- PAGINACIÓN -->
+    <nav class="pagination" aria-label="Paginación">
+      <button id="btn-prev" class="btn-page" disabled aria-label="Página anterior">&#8592; ANTERIOR</button>
+      <span id="page-info" class="page-info">Página 1 de 1</span>
+      <button id="btn-next" class="btn-page" aria-label="Página siguiente">SIGUIENTE &#8594;</button>
+    </nav>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>Datos provistos por <a href="https://rickandmortyapi.com" target="_blank" rel="noopener">Rick and Morty API</a> &mdash; Proyecto académico</p>
+  </footer>
+
+  <!-- MODAL DE DETALLE -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Detalle del personaje">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Cerrar">&times;</button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts en orden de dependencia -->
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
